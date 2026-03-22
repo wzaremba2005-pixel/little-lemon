@@ -1,0 +1,46 @@
+{% extends 'base.html' %} 
+{% load static %} 
+
+{% block content %}
+<section>
+  <article>
+    <h1>All Reservations</h1>
+    <div class="row">
+      
+      <div class="column">
+        <!-- Zmienione ID i styl, żeby było widać, czy w ogóle kontener istnieje -->
+        <pre id="bookings_display" style="background: #2d2d2d; color: #00ff00; padding: 20px; min-height: 100px; overflow: auto;"></pre>
+      </div>
+
+      <div class="column">
+        <div class="videowrap">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11898.289517452584!2d-87.60853049433447!3d41.79442860243028!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x880e2912ce6f7027%3A0xc0cfb5545d4a37b2!2sHyde%20Park%2C%20Chicago%2C%20IL%2C%20USA!5e0!3m2!1sen!2spt!4v1662384760663!5m2!1sen!2spt"
+            width="600" height="450" style="border: 0" allowfullscreen="" loading="lazy">
+          </iframe>
+        </div>
+      </div>
+
+    </div>
+  </article>
+</section>
+
+<script>
+  // Logika bezpiecznego pobierania danych
+  try {
+    // Django przesyła booking_json jako string, musimy go wstawić między cudzysłowy
+    const data = JSON.parse('{{ bookings|safe }}');
+    
+    // Jeśli dane są puste, napiszemy to
+    if (data.length === 0) {
+      document.getElementById("bookings_display").innerText = "No reservations found in database.";
+    } else {
+      // Wyświetlamy sformatowany JSON
+      document.getElementById("bookings_display").innerText = JSON.stringify(data, null, 2);
+    }
+  } catch (e) {
+    document.getElementById("bookings_display").innerText = "Error parsing JSON: " + e.message;
+    console.error("Błąd danych:", e);
+  }
+</script>
+{% endblock %}
